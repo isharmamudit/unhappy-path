@@ -87,17 +87,30 @@ handled, and [`examples/notes.md`](examples/notes.md) is the full findings table
 **Claude Code** — as a plugin:
 
 ```bash
-/plugin install isharmamudit/unhappy-path
+/plugin marketplace add isharmamudit/unhappy-path
+```
+```bash
+/plugin install unhappy-path@unhappy-path
 ```
 
-**Any agent** — clone it where your tool looks for skills:
+**Codex:**
+
+```bash
+codex plugin marketplace add isharmamudit/unhappy-path
+```
+```bash
+codex plugin add unhappy-path@unhappy-path
+```
+
+**Any agent that reads a `SKILL.md`** — clone it where your tool looks for
+skills:
 
 ```bash
 git clone https://github.com/isharmamudit/unhappy-path.git ~/.claude/skills/unhappy-path
 ```
 
-Codex, Cursor and others that read a `SKILL.md` work the same way; point them at
-the repo root.
+`SKILL.md` sits at the repo root for exactly this reason, with an identical copy
+at `skills/unhappy-path/SKILL.md` for plugin installs. CI fails if the two drift.
 
 ## Use it
 
@@ -148,6 +161,21 @@ Missing a state? Open a PR against [`SKILL.md`](SKILL.md) and
 [`reference/checklist.md`](reference/checklist.md). The bar is that it should be
 a state real users hit and generated code reliably forgets — specific enough to
 check, not a general code-quality opinion.
+
+## Layout
+
+```
+unhappy-path/
+├── SKILL.md                     # the skill itself
+├── skills/unhappy-path/         # identical copy, for plugin installs
+├── reference/checklist.md       # the condensed pass
+├── examples/
+│   ├── before.tsx               # an ordinary generated component
+│   ├── after.tsx                # the same one, states handled
+│   └── notes.md                 # all twelve findings
+├── .claude-plugin/              # plugin + marketplace manifests
+└── scripts/sync-skill.sh        # keeps the two SKILL.md copies identical
+```
 
 ## About
 

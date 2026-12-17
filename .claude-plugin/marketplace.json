@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "unhappy-path",
+  "owner": {
+    "name": "Mudit Sharma",
+    "url": "https://github.com/isharmamudit"
+  },
+  "description": "Install unhappy-path as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "unhappy-path",
+      "source": "./",
+      "description": "Audit UI code for the states nobody writes: loading, empty, error, offline, overflow, unauthorised, and keyboard operability.",
+      "license": "MIT",
+      "keywords": ["react", "frontend", "accessibility", "code-review", "ui", "states"]
+    }
+  ]
+}

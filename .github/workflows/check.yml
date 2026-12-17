@@ -1,0 +1,21 @@
+name: check
+on: [push, pull_request]
+
+jobs:
+  skill-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SKILL.md copies match
+        run: ./scripts/sync-skill.sh --check
+      - name: Manifests are valid JSON
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "ok $f"
+          done
+      - name: SKILL.md has frontmatter
+        run: |
+          head -1 SKILL.md | grep -qx -- '---' || { echo "missing frontmatter"; exit 1; }
+          grep -qE '^name: unhappy-path$' SKILL.md || { echo "missing or wrong name"; exit 1; }
+          grep -qE '^description: ' SKILL.md || { echo "missing description"; exit 1; }
+          echo "frontmatter ok"

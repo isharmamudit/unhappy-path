@@ -1,8 +1,14 @@
 {
   "name": "unhappy-path",
-  "version": "1.0.0",
   "description": "Audit UI code for the states nobody writes: loading, empty, error, offline, overflow, unauthorised, and keyboard operability.",
-  "author": "Mudit Sharma",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mudit Sharma",
+    "url": "https://github.com/isharmamudit"
+  },
+  "homepage": "https://github.com/isharmamudit/unhappy-path",
+  "repository": "https://github.com/isharmamudit/unhappy-path",
   "license": "MIT",
-  "skills": ["./SKILL.md"]
+  "keywords": ["react", "frontend", "accessibility", "code-review", "ui", "states"],
+  "skills": ["./"]
 }
