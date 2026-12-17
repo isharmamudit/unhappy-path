@@ -1,0 +1,8 @@
+{
+  "name": "unhappy-path",
+  "version": "1.0.0",
+  "description": "Audit UI code for the states nobody writes: loading, empty, error, offline, overflow, unauthorised, and keyboard operability.",
+  "author": "Mudit Sharma",
+  "license": "MIT",
+  "skills": ["./SKILL.md"]
+}
